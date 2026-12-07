@@ -1,0 +1,103 @@
+<!-- flex.html
+    폴더명 Day27_20261207
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         .box {
+            width: 200px;
+            height: 200px;
+        }
+        .박스목록{
+            display: flex;
+            /* 플랙스는 줄바꿈이 안됨 (기본) */
+            /* flex-wrap: wrap; */
+            /* 가로방향 -> 세로방향  */
+            /* flex-direction: column-reverse; */
+            justify-content: center;
+
+
+            height: 2000px;
+        }
+
+        .방향{
+            /* 방향 */
+            display: flex;
+            flex-direction: column;
+
+            /* 정렬 */
+            justify-content: center;
+
+            /* 세로방향(위아래) */
+            align-items: flex-end;
+        }
+        /* space (빈공간) */
+        .정렬{
+            justify-content: space-between;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>flex</h1>
+
+    <h3>미디어쿼리(media query)</h3>
+    <h3>flex 기본 가로방향 옆으로 세로방향</h3>
+
+     <div class="박스목록 정렬">
+        <div class="box" style="background-color: #ffd6d6;">1번</div>
+        <div class="box" style="background-color: #ffdfc4;">2번</div>
+        <div class="box" style="background-color: #fff0b5;">3번</div>
+    </div>
+
+    <hr>
+    <br><br><br><br><br>
+
+     <div class="박스목록 방향">
+        <div class="box" style="background-color: #ffd6d6;">1번</div>
+        <div class="box" style="background-color: #ffdfc4;">2번</div>
+        <div class="box" style="background-color: #fff0b5;">3번</div>
+        <div class="box" style="background-color: #e4f3bf;">4번</div>
+        <div class="box" style="background-color: #c9eed6;">5번</div>
+        <div class="box" style="background-color: #c2eeea;">6번</div>
+     </div>
+
+    <hr>
+    <br><br><br><br><br>
+
+
+
+
+    <div class="박스목록">
+        <div class="box" style="background-color: #ffd6d6;">1번</div>
+        <div class="box" style="background-color: #ffdfc4;">2번</div>
+        <div class="box" style="background-color: #fff0b5;">3번</div>
+        <div class="box" style="background-color: #e4f3bf;">4번</div>
+        <div class="box" style="background-color: #c9eed6;">5번</div>
+        <div class="box" style="background-color: #c2eeea;">6번</div>
+        <div class="box" style="background-color: #cee8ff;">7번</div>
+        <div class="box" style="background-color: #d6ddff;">8번</div>
+        <div class="box" style="background-color: #e5d6fa;">9번</div>
+        <div class="box" style="background-color: #f8d5e8;">10번</div>
+    </div>
+
+    <hr>
+    <br><br><br><br><br>
+    <p>자동으로 줄 맞춰주는 도구</p>
+    <p>가로 , 세로 줄 세워주는 정렬!</p>
+
+
+    <ul>
+        <li>메인축 - 태그들이 줄서는 방향(가로)</li>
+        <li>교차축 - 주축을 가로 지르는 방향(세로)</li>
+        <li>태그들은 기본적인 방향(블록,인라인)</li>
+        <li>flex로 정렬을 하면 한 줄에 다 집어넣음</li>
+    </ul>
+    <div>블록 (한줄을 차지함)</div>
+    <span>내용만큼만!</span>
+</body>
+</html>

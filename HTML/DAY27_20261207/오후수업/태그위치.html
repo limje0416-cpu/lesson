@@ -1,0 +1,92 @@
+<!-- 태그위치.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .box{
+            width: 300px;
+            height: 300px;
+
+        }
+        .box1{
+            /* position: relative; */
+
+            /* left: 100px; */
+
+            background-color: lightsalmon;
+        }
+        .box2{
+            /* 위치 이동 - 내 기준으로 이동! */
+            /* position: relative;           */
+            background-color: black;
+        }
+        .box3{
+            background-color: blue;
+        }
+        .top{
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border: 1px solid red;
+        }
+         .new-logo{
+
+            /* 겹쳐져야되는 태그들! */
+            position: absolute;
+            top:25px;
+            right: 25px;
+            width: 80px;
+            height: 80px;
+
+            /* padding:25px 20px; */
+
+            color: white;
+            font-weight: bold;
+
+            border-radius: 100px;
+            background-color: royalblue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Position</h1>
+    <p>태그들의 위치를 조정할 수있다.</p>
+    <p>이미지 태그 위에 글씨나 다른 태그들을 겹칠 수있다</p>
+
+    <!-- absolute + relative -->
+
+    <h2>absolute</h2>
+    <p> 같은 줄에 있던 태그를 비우고 떠남!</p>
+    <p>다른 상자나 다른 태그로 이동이 가능하다(곁쳐질수있음)</p>
+    <p>브라우저 화면(body)기준으로 움직인다.</p>
+    <p>이미지가 있는 상위태그인 div를 기준으로 움직여서 곁치기</p>
+    <div class="top">
+        <img src="https://www.ediya.com/files/menu/IMG_1795574019698.png" alt="">
+        <span class="new-logo">NEW</span>
+    </div>
+
+    <br><br>
+    <h2>relative</h2>
+    <p>원래 위치기준 + 움직임</p>
+    <!-- div태그에 아무것도 안 주면 공간도 안 생김!
+     div 태그에 꼭! 너비,높이 -->
+    <div class="box">
+        <div class="box box2"></div>
+        <div class="box box3"></div>
+    </div>
+
+
+
+
+    <hr>
+    <br><br>
+    <h2>static</h2>
+    <p>모든 태그의 기본 값</p>
+    <p>블록은 한 줄 차지,인라인 내용만큼 차지</p>
+
+</body>
+</html>

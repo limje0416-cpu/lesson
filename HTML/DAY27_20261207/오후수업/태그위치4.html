@@ -1,0 +1,42 @@
+<!-- 태그위치4.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            height: 500px;
+            background-color: lightyellow;
+        }
+
+        .test {
+            height: 100vh;
+            /* 아래로 계속 스크롤할 공간 */
+            background-color: lightblue;
+        }
+        .inner-box{
+            position: sticky;
+            top:10px;
+            left: 20px;
+
+            width: 100px;
+            height: 100px;
+
+            background-color: royalblue;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>sticky</h1>
+    <p>스크롤하다가 정해진 위치에 닿으면 그 자리에 붙는 기능</p>
+    <div class="box">
+        <div class="inner-box"></div>
+    </div>
+    <div class="test"></div>
+</body>
+
+</html>

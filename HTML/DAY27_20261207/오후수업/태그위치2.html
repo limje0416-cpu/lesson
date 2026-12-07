@@ -1,0 +1,69 @@
+<!-- 태그위치2.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .product-card{
+            position: relative;
+
+            width: 300px;
+            height: 400px;
+        }
+
+        .product-card img{
+            width: 300px;
+            height: 400px;
+        }
+        .product-card span{
+            padding: 10px 8px;
+
+            position: absolute;
+            /* top:10px;
+            left: 10px; */
+            right: 10px;
+            bottom: 10px;
+
+            background-color: plum;
+            color: white;
+
+            border-radius: 5px;
+        }
+        .정렬{
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+    <h3>absolute + relative</h3>
+    <p>1. 겹쳐질 태그!(누가 누구 위에 올라가냐?)</p>
+    <p>2. 누구 기준으로 붙을 지! 결정!</p>
+    <p>  relative는 기준점(상위태그)</p>
+    <div class="정렬">
+        <div class="product-card">
+            <img src="https://img-cf.kurly.com/hdims/resize/%5E%3E360x%3E468/cropcenter/360x468/quality/85/src/shop/data/goods/1653037529406l0.jpeg" alt="">
+            <span>최대 15% 쿠폰</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://img-cf.kurly.com/hdims/resize/%5E%3E360x%3E468/cropcenter/360x468/quality/85/src/shop/data/goods/1653037529406l0.jpeg" alt="">
+            <span>최대 15% 쿠폰</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://img-cf.kurly.com/hdims/resize/%5E%3E360x%3E468/cropcenter/360x468/quality/85/src/shop/data/goods/1653037529406l0.jpeg" alt="">
+            <span>최대 15% 쿠폰</span>
+        </div>
+
+        <div class="product-card">
+            <img src="https://img-cf.kurly.com/hdims/resize/%5E%3E360x%3E468/cropcenter/360x468/quality/85/src/shop/data/goods/1653037529406l0.jpeg" alt="">
+            <span>최대 15% 쿠폰</span>
+        </div>
+    </div>
+</body>
+</html>

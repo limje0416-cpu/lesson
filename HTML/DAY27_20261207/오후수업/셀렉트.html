@@ -1,0 +1,36 @@
+<!-- 셀렉트.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .box{
+            border: 2px solid red;
+        }
+        /* 먼저 부모태그명 선택할태그:nth-of-type(순서) */
+        .box p:nth-of-type(1){
+            color: red;
+
+        }
+        .box div:nth-of-type(2){
+            background-color: royalblue;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>선택자</h1>
+    <p>nth-of-type(번호)</p>
+    <p>같은 부모 안에서 같은 태그들끼리 세어 몇번째인지</p>
+
+    <div class="box">
+        <div>1</div>
+        <p>P태그</p>
+        <div>2</div>
+        <p>P태그</p>
+    </div>
+</body>
+</html>

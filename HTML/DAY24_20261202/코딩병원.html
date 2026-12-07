@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>코딩병원 | 온라인 예약</title>
+</head>
+<body>
+  <header>
+    <h1>🏥 코딩병원</h1>
+    <p>우리 동네 가정의학 전문 병원 · <strong>온라인 예약 시 대기 없이 진료</strong></p>
+    <p>📢 공지 : <mark>12월 25일(금) 성탄절 휴진</mark>합니다.</p>
+    <img src="assets/building.png" alt="아래에서 올려다본 건물들" width="100%">
+  </header>
+
+  <main>
+    <hr>
+    <section>
+      <h2>🕘 진료 시간</h2>
+      <ul>
+        <li>평일 : 09:00 ~ 18:00 (점심시간 13:00 ~ 14:00)</li>
+        <li>토요일 : 09:00 ~ 13:00</li>
+        <li>일요일 · 공휴일 : <strong>휴진</strong></li>
+      </ul>
+    </section>
+
+    <hr>
+    <section>
+      <h2>👨‍⚕️ 의료진 소개</h2>
+      <article>
+        <h3>김코딩 원장</h3>
+        <img src="assets/doctor-kim.png" alt="" width="200" height="200">
+        <p>내과 전문의 · 감기, 고혈압, 당뇨</p>
+      </article>
+      <article>
+        <h3>이파이 부원장</h3>
+        <img src="assets/doctor-lee.png" alt="" width="200" height="200">
+        <p>소아과 전문의 · 예방접종, 영유아 검진</p>
+      </article>
+      <article>
+        <h3>박에이치 과장</h3>
+        <img src="assets/doctor-park.png" alt="" width="200" height="200">
+        <p>정형외과 전문의 · 허리, 무릎, 관절</p>
+      </article>
+    </section>
+
+    <hr>
+    <section>
+      <h2>📋 예약 방법</h2>
+      <ol>
+        <li>환자 정보를 입력한다</li>
+        <li>진료과와 날짜, 시간을 고른다</li>
+        <li>증상을 체크하고 자세히 적는다</li>
+        <li>동의 항목을 체크하고 예약하기를 누른다</li>
+        <li>문자로 예약 확정 안내를 받는다</li>
+      </ol>
+    </section>
+
+    <hr>
+    <section>
+      <h2>📝 온라인 예약</h2>
+      <p><strong>*</strong> 표시는 필수 입력입니다.</p>
+      <p>아래 폼은 HTML 실습용입니다. 실제 예약은 접수되지 않습니다.</p>
+
+      <form>
+        <h3>1. 환자 정보</h3>
+        <p><label>이름 * <input name="patientName" placeholder="홍길동" required></label></p>
+        <p><label>생년월일 * <input type="date" name="birthDate" required></label></p>
+        <fieldset>
+          <legend>성별 *</legend>
+          <p>
+            <label><input type="radio" name="gender" value="male" required> 남성</label>
+            <label><input type="radio" name="gender" value="female"> 여성</label>
+          </p>
+        </fieldset>
+        <p><label>연락처 * <input type="tel" name="phone" placeholder="010-0000-0000" required></label></p>
+        <p><label>이메일 <input type="email" name="email" placeholder="example@mail.com"></label></p>
+
+        <h3>2. 진료 정보</h3>
+        <fieldset>
+          <legend>진료 구분 *</legend>
+          <p>
+            <label><input type="radio" name="visitType" value="first" required checked> 초진 (처음 방문)</label>
+            <label><input type="radio" name="visitType" value="return"> 재진 (방문한 적 있음)</label>
+          </p>
+        </fieldset>
+        <p>
+          <label>진료과 *
+            <select name="department" required>
+              <option value="">진료과 선택</option>
+              <option>내과</option>
+              <option>소아과</option>
+              <option>정형외과</option>
+            </select>
+          </label>
+        </p>
+        <p>
+          <label>담당 의사
+            <select name="doctor">
+              <option value="">지정 안 함</option>
+              <option>김코딩 원장</option>
+              <option>이파이 부원장</option>
+              <option>박에이치 과장</option>
+            </select>
+          </label>
+        </p>
+        <p><label>예약 날짜 * <input type="date" name="appointmentDate" required></label></p>
+        <p><label>예약 시간 * <input type="time" name="appointmentTime" required></label></p>
+
+        <h3>3. 증상</h3>
+        <fieldset>
+          <legend>해당하는 증상을 모두 고르세요</legend>
+          <ul>
+            <li><label><input type="checkbox" name="symptoms" value="fever"> 발열</label></li>
+            <li><label><input type="checkbox" name="symptoms" value="cough"> 기침</label></li>
+            <li><label><input type="checkbox" name="symptoms" value="headache"> 두통</label></li>
+            <li><label><input type="checkbox" name="symptoms" value="stomachache"> 복통</label></li>
+            <li><label><input type="checkbox" name="symptoms" value="jointPain"> 관절 통증</label></li>
+            <li><label><input type="checkbox" name="symptoms" value="other"> 기타</label></li>
+          </ul>
+        </fieldset>
+        <p>
+          <label for="pain">통증 정도</label><br>
+          <span>0 (안 아픔)</span>
+          <input type="range" id="pain" name="pain" min="0" max="10" value="0">
+          <span>10 (매우 아픔)</span>
+        </p>
+        <p><label>증상 시작일 <input type="date" name="symptomStart"></label></p>
+        <p>
+          <label>상세 증상 *<br>
+            <textarea name="details" rows="5" cols="20" minlength="10" required
+                      placeholder="언제부터, 어디가, 어떻게 아픈지 적어주세요. (10자 이상)"></textarea>
+          </label>
+        </p>
+        <p><label>복용 중인 약 <input name="medication" placeholder="없으면 비워두세요"></label></p>
+        <p><label>이전 진료 기록 첨부 <input type="file" name="medicalRecord"></label></p>
+
+        <h3>4. 알림 및 동의</h3>
+        <fieldset>
+          <legend>예약 알림 받을 방법</legend>
+          <ul>
+            <li><label><input type="checkbox" name="notifications" value="sms" checked> 문자</label></li>
+            <li><label><input type="checkbox" name="notifications" value="email"> 이메일</label></li>
+          </ul>
+        </fieldset>
+        <p><label><input type="checkbox" name="privacyConsent" required> [필수] 개인정보 수집 및 이용에 동의합니다</label></p>
+        <p><label><input type="checkbox" name="marketingConsent"> [선택] 건강검진 이벤트 안내를 받겠습니다</label></p>
+        <button type="button">예약하기</button>
+      </form>
+    </section>
+
+    <hr>
+    <section>
+      <h2>📍 오시는 길</h2>
+      <ul>
+        <li>주소 : 서울시 강남구 테헤란로 123 코딩빌딩 3층</li>
+        <li>전화 : <a href="tel:02-1234-5678">02-1234-5678</a></li>
+        <li>이메일 : <a href="mailto:help@codinghospital.com">help@codinghospital.com</a></li>
+        <li><a href="https://map.naver.com/p/search/서울시%20강남구%20테헤란로%20123">네이버 지도에서 보기</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">⬆ 맨 위로</a></p>
+    <p>© 2026 코딩병원</p>
+  </footer>
+
+</body>
+</html>

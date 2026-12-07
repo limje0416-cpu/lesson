@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <!-- 인코딩 설정-->
+    <meta charset="UTF-8">
+    <!--반응형 설정-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>입력 태그 확인하기</h1>
+    <h3>저장을 하면 파일이 위에서 아래로 실행된다.</h3>
+     
+    <h2>드롭다운</h2>
+    <p>누르면 보기가 쭉 펼쳐지는 선택창(하나만)</p>
+    <select>
+        <option>아메리카노</option>
+        <option>카페라떼</option>
+    </select>
+
+    
+    <hr>
+    <br>
+
+    <h2>여러 줄 입력</h2>
+    <P>input태그는 한 줄만 입력</P>
+
+    <textarea rows="10" minlength="10" maxlength="500"></textarea>
+    <p>0/500자</p>
+
+    
+    <hr>
+    <br>
+
+    <h2>라벨</h2>
+    <p>input태그에 글자를 눌러도 클릭된다</p>
+    <p>input 태그의 누르는 범위 넓혀준다</p>
+    <label>
+        <input type="checkbox">약관동의
+    </label>
+
+      <label>
+        <input type="checkbox">동의
+    </label>
+
+    <hr>
+    <br>
+
+    <h2>file 파일 올리기</h2>
+    <p>버튼을 클릭해서 업로드할때 많이 사용함</p>
+    <input type="file">
+
+    <p>여러사진,파일들을 업로드</p>
+    <input type="file" multiple>
+
+    <hr>
+    <br>
+    <h2>date 날짜</h2>
+    <p>달력이 나와서 날짜를 고를 수 있음</p>
+    <input type="date" min="1900-01-01" max="2626-12">
+
+    <P>오늘부터 30일 이내 예약</P>
+    <input type="date" min="2026-12-02" max="2027-01-01">
+
+    <p>시간에 관련된 태그</p>
+    <p>30분단위 10분단위 (step) 초단위!</p>
+    <input type="time">
+
+    <p>날짜와 시간을 동시에</p>
+    <input type="datetime-local">
+
+
+    <hr>
+    <br>
+    <h2>슬라이더</h2>
+    <p>막대를 끌어서 대략적인 값을 고른다</p>
+    <input type="range" min="0" max="100" step="10" value="50">
+
+    <hr>
+    <br>
+
+    <h2>숫자버튼</h2>
+    <p>숫자만 들어가고 버튼 위아래 누르면 숫자가 입력됨</p>
+    <p>장바구니 수량: 재고만큼만</p>
+    <input type="number" min="1" max="10" step="5" value="1"> #최소 최대 5씩 기본값
+    <hr>
+    <br>
+
+    <p>카드번호,인증번호</p>
+    <input type="text" inputmode="numeric" autocomplete="one-time-code">
+
+
+    <hr>
+    <br>
+    <h2>검색창</h2>
+    <p>생기건 text와 같지만 입력하면 X지우기 버튼이 생긴다</p>
+    <input type="search" placeholder="검색어">
+</body>
+
+</html>

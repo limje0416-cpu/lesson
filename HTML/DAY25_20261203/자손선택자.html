@@ -1,0 +1,72 @@
+<!-- 자손선택자.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* 띄어쓰기가 의미 ~ 안에있는
+        공지사항 클래스 이름 안에 모든 p태그들 선택 */
+        .공지사항 p{
+            font-weight: bold;
+            border: 2px solid royalblue;
+        }
+
+        .긴급공지 p{
+            color: red;
+
+        }
+        /* div태그 안에 있는 h3 전체 */
+        div h3{
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;;
+        }
+
+        /* 누가{
+            어떤디자인: 값;
+            실제 현업에서는 css작성 순서
+            1.크기,여백(너비,높이,여백)
+                어떻게 잡을지?
+            2.글자 (사이즈,굵기,기울기,색상)
+                안의 글자는 어떻게 보일지?
+            3.꾸밈(showdow)
+               배경색,테두리
+               겉 모습을 어덯게 꾸밀지
+
+        } */
+    </style>
+</head>
+<body>
+   <h1>선택자 - 자손선택자</h1>
+   <p>특정 태그 안에 속하는 태그들 선택하기</p>
+
+   <h3>현재 상황</h3>
+   <p>class설정이 너무 많아져버린다.</p>
+   <p>중복되는 디자인(꾸밈이 들어갈 수있다)</p>
+   <p>id와 class 설정을 같이 하면 어떤 디자인 어떻게 적용되는지?</p>
+   <p>클래스가 너무 많아지면 관리가 불편, 수정불편</p>
+
+   <div class="공지사항">
+    <h3>공지사항</h3>
+    <p>내일은 오후를 어떻게 할까요?</p>
+    <p>1번과 2번 사이를 고르시오!</p>
+   </div>
+
+   <p class="공지">추후 공지하겠습니다</p>
+
+   <div class="긴급공지">
+    <h3>긴급 공지 사항</h3>
+    <p>비 때문에 계단 조심!</p>
+   </div>
+
+
+   <div class="Q&A">
+    <h3>Q&A</h3>
+    <p>비 때문에 계단 조심!</p>
+   </div>
+
+
+
+</body>
+</html>

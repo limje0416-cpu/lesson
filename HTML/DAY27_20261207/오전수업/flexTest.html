@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        ul{
+            list-style: none;
+        }
+
+        .header{
+            /* 하위태그들한테 영향 */
+            display: flex;
+            justify-content: space-between;
+
+            width: 1000px;
+            /* 마진을 줄 때 여백!
+            가운데 정렬*/
+            margin:0 auto;
+
+            padding: 20px;
+            
+            border: 2px solid red;
+        }
+        /* 헤더클래스 안에 있는 ul태그 전부  */
+        .header ul{
+            display: flex;
+            /* flex 안에서 간격은 */
+            gap: 20px;
+        }
+        .main-images{
+            display: flex;
+            width: 1000px;
+
+            /* justify-content: center; */
+            margin: 0 auto;
+            /* 너비 지정 */
+            /* flex: 7; */
+            
+            align-items: center;
+        }
+        /* 이미지태그들 안에 모든img 전부 적용 */
+        .main-images img{
+            height: 500px;
+            /* flex: 5; */
+        }
+        .main-images > img{
+            flex: 5;
+        }
+    </style>
+</head>
+<body>
+    <h1>오늘의 집</h1>
+    <header class="header">
+        <ul>
+            <li>홈</li>
+            <li>추천</li>
+            <li>집들이</li>
+            <li>커뮤니티</li>
+        </ul>
+
+        <ul>    
+            <li>4</li>
+            <li>세모모양</li>
+            <li>
+                <select>
+                    <option>질레트</option>
+                    <option>질레트</option>
+                </select>
+            </li>
+        </ul>
+    </header>
+    <main>
+        <div class="main-images">
+        <img src="https://prs.ohousecdn.com/apne2/content/uploads/cards/project/v1-504800337674368.jpeg?w=850&h=510&c=c" alt="방사진">
+        <img src="https://prs.ohousecdn.com/apne2/commerce/uploads/banners/home_banner/v1-566732977348608.png?w=360" alt="이동식TV">
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 30px;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        /* 전체 좌우 배치 */
+        main {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        /* 왼쪽 상품 목록 */
+        section {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        /* 상품 한 줄 */
+        .product {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* 상품 사진 */
+        .product img {
+            width: 150px;
+            height: 150px;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        /* 오른쪽 주문 예상 금액 */
+        aside {
+            width: 330px;
+            flex-shrink: 0;
+            border: 1px solid #ddd;
+            padding: 20px;
+
+            position: sticky;
+            top: 20px;
+        }
+
+        /* 가격 양 끝 정렬 */
+        .price {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        /* 주문 버튼 */
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: #ddd;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 장바구니 제목 -->
+    <header>
+        <h1>장바구니</h1>
+    </header>
+
+    <!-- 장바구니 전체 영역 -->
+    <main>
+
+        <!-- 왼쪽 상품 목록 -->
+        <section>
+            <h2>판매자배송 상품</h2>
+
+            <!-- 첫 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="wrong-image-address.jpg"
+                    alt="2026 겨울 신상 그레힙 여성 골프 패딩 바지">
+
+                <div>
+                    <h3>
+                        2026 겨울 신상 그레힙 여성 골프 패딩 바지 부츠컷 허리 밴딩
+                        기모 스판 방풍 방한 초경량 보온 팬츠 특가 한정판
+                    </h3>
+                    <p>옵션: M, 화이트</p>
+                </div>
+            </div>
+
+            <!-- 두 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://www.sokimnewyork.com/cdn/shop/files/1_Women_s_Padded_Slim_Bootcut_Pants_-_Black.png?v=1765465161"
+                    alt="ARC 아크 여성 헤리티지 골프바지">
+
+                <div>
+                    <h3>ARC 아크 여성 헤리티지 골프바지</h3>
+                    <p>옵션: 블랙, M</p>
+                </div>
+            </div>
+
+            <!-- 세 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://cafe24img.poxo.com/andar01/web/andar/img/detail/product/aofpt27/251110/kv/5.jpg"
+                    alt="여성 겨울 골프 팬츠">
+
+                <div>
+                    <h3>여성 겨울 골프 팬츠</h3>
+                    <p>옵션: 화이트, L</p>
+                </div>
+            </div>
+
+            <!-- 네 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://www.sokimnewyork.com/cdn/shop/files/1_Women_s_Padded_Slim_Bootcut_Pants_-_Black.png?v=1765465161"
+                    alt="여성 기모 골프바지">
+
+                <div>
+                    <h3>여성 기모 골프바지</h3>
+                    <p>옵션: 블랙, S</p>
+                </div>
+            </div>
+
+            <!-- 다섯 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://cafe24img.poxo.com/andar01/web/andar/img/detail/product/aofpt27/251110/kv/5.jpg"
+                    alt="여성 방한 골프 팬츠">
+
+                <div>
+                    <h3>여성 방한 골프 팬츠</h3>
+                    <p>옵션: 화이트, M</p>
+                </div>
+            </div>
+
+            <!-- 여섯 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://www.sokimnewyork.com/cdn/shop/files/1_Women_s_Padded_Slim_Bootcut_Pants_-_Black.png?v=1765465161"
+                    alt="여성 슬림핏 골프바지">
+
+                <div>
+                    <h3>여성 슬림핏 골프바지</h3>
+                    <p>옵션: 블랙, L</p>
+                </div>
+            </div>
+
+            <!-- 일곱 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://cafe24img.poxo.com/andar01/web/andar/img/detail/product/aofpt27/251110/kv/5.jpg"
+                    alt="여성 프리미엄 패딩 팬츠">
+
+                <div>
+                    <h3>여성 프리미엄 패딩 팬츠</h3>
+                    <p>옵션: 화이트, S</p>
+                </div>
+            </div>
+
+            <!-- 여덟 번째 상품 -->
+            <div class="product">
+                <input type="checkbox">
+
+                <img src="https://www.sokimnewyork.com/cdn/shop/files/1_Women_s_Padded_Slim_Bootcut_Pants_-_Black.png?v=1765465161"
+                    alt="여성 데일리 골프 팬츠">
+
+                <div>
+                    <h3>여성 데일리 골프 팬츠</h3>
+                    <p>옵션: 블랙, M</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 오른쪽 주문 예상 금액 -->
+        <aside>
+            <h2>주문 예상 금액</h2>
+
+            <!-- 총 상품 가격 -->
+            <div class="price">
+                <span>총 상품 가격</span>
+                <span>0원</span>
+            </div>
+
+            <!-- 총 배송비 -->
+            <div class="price">
+                <span>총 배송비</span>
+                <span>+0원</span>
+            </div>
+
+            <hr>
+
+            <!-- 합계 금액 -->
+            <div class="price">
+                <strong>합계</strong>
+                <strong>0원</strong>
+            </div>
+
+            <!-- 주문 버튼 -->
+            <button type="button">상품을 선택해주세요</button>
+
+        </aside>
+
+    </main>
+
+</body>
+
+</html>
