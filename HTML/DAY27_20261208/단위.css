@@ -1,0 +1,51 @@
+/* 단위.css */
+*{
+    margin: 0;
+    padding: 0;
+
+    /* 너비를 계산할때 패딩마진 다 같이 계산 */
+    box-sizing: border-box;
+
+    /* 브라우저마다 똑같은 폰트 기준 */
+    font-size: 16px;
+}
+.버튼{
+    height: 40px;
+    padding: 4px;
+}
+.퍼센트{
+    width: 50%;
+    background-color: royalblue;
+    height: 200px;
+}
+.퍼센트안쪽{
+
+    width: 50%;
+    background-color: rosybrown;
+    height: 200px;
+}
+.배수단위{
+   /* 1rem   16 * 1 = 16px
+      2rem   16 * 2 = 32px
+   */
+   width: 10rem;
+   height: 10rem;
+   background-color: lightcoral;
+}
+
+/* 740이하일때
+
+ 반응하는 디자인을 주고 싶다! media
+*/
+@media (max-width : 740px){
+    *{
+        font-size : 12px;
+    }
+}
+
+/* 400 이하일때 */
+@media (max-width : 400px){
+    *{
+        font-size : 8px;
+    }
+}

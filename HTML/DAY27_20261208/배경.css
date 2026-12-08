@@ -1,0 +1,42 @@
+/* 배경.css */
+
+*{
+    margin: 0;
+    padding: 0;
+
+    /* 너비를 계산할때 패딩마진 다 같이 계산 */
+    box-sizing: border-box;
+}
+/* body{
+    테스트용!
+    background-color: rosybrown;
+} */
+
+/* 배경이미지 */
+.배너{
+    height: 400px;
+    background-image: url("drink.jpg");
+
+    /* 배경이미지가 짤리는 경우
+    기본적으로 이미지는 왼쪽 상단을 기준으로
+    브라우저에 보인다.
+    auto : 원래 사진 크기(기본값)
+    cover : 빈틈없이 div태그에 꽉 채우기
+            배너(메인화면)
+    contain: 사진이 다 보이게 넣음
+
+    */
+    background-size: cover;
+
+    /* 이미지가 작으면 배경이지가 반복적
+    기본값 (배경이미지가 반복 repeat 설정)
+    한번만 나올 수있도록 no-repeat한다.
+    */
+
+    background-repeat: no-repeat;
+
+    /* 배경 이미지가 왼쪽상단을 기준
+     배경이미지도 위치를 조절할 수있다.
+    */
+    /* background-position: center; */
+}

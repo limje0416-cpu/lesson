@@ -1,0 +1,55 @@
+<!-- 단위.html -->
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- css파일을 연결 -->
+    <link rel="stylesheet" href="단위.css">
+</head>
+<body>
+    <h1>단위</h1>
+    <p>단위 종류! 사이트 검색</p>
+
+    <h2>rem</h2>
+    <p>기본 브라우저 폰트를 기준으로 배수단위로 커진다</p>
+
+    <div class="배수단위"></div>
+
+    <hr>
+    <br><br><br><br><br>
+
+    <h2>퍼센트(%)</h2>
+    <p>부모(상위태그) 기준으로 크기를 지정한다</p>
+    <p>부모(상위태그) 기준이 바뀌면 하위 태그들 변한다</p>
+
+    <div class="퍼센트">
+       <p>퍼센트 태그 입장에서는 상위태그(body)</p>
+       <p>브라우저 전체 화면(기준) viewport 100%</p>
+       <p>칸 나누기,막대그래프,사진을 상자에 맞추기(쇼핑몰- 상품사진)</p>
+       <div class="퍼센트안쪽"></div>
+    </div>
+
+
+    <hr>
+    <br><br><br><br><br>
+    <h2>픽셀</h2>
+    <p>고정된 값들 사용!</p>
+    <p>자 - 버튼 높이,아이콘,작은 여백</p>
+
+    <button class="버튼">고정된 버튼</button>
+
+    <hr>
+    <br><br><br><br><br>
+    <h3>lighthouse</h3>
+    <p>웹 페이지를 자동으로 개선하는 도구!</p>
+    <ul>
+        <li>성능 - 중요한 내용이 얼마나 빨리뜨냐?</li>
+        <li>접근성 - 글자와 배경색이 충분히 구분될나?</li>
+        <li>권장사항 - 웹개발의 기본 권장사항을 지켰나?</li>
+        <li>검색엔진(SEO) - 검색엔진이 이 페이지를 이해하는데 기본정보가 있나?</li>
+    </ul>
+</body>
+</html>
