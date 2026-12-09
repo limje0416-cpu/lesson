@@ -1,0 +1,46 @@
+/* 트랜지션.css */
+*{
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+    font-size: 16px;
+}
+/* 시작 디자인 */
+.box{
+    width: 16rem;
+    height: 16rem;
+    background-color: royalblue;
+
+    /* 천천히 부드럽게 움직여라!
+    transition : 속성 시간 속도 지연
+
+    속도
+      1. 처음부터 끝까지 일정한 속도 (linear)
+      2. 처음은 빠르게 끝에 부드럽게 (ease)
+      3. 출발은 천천히 점점 빨라짐 (ease-in)
+      4. 빠르게 출발, 천천히 멈춤 (ease-out)
+    */
+    transition: all 1.5s ease-in;
+
+}
+/* 끝나는 디자인 */
+.box:hover{
+    width: 24rem;
+    background-color: rosybrown;
+}
+
+/* 시작하는 디자인 */
+.box2{
+    width: 15rem;
+    height: 10rem;
+    background-color: lightcoral;
+
+    /* 2초 동안 부드럽게 움직여라! */
+    transition: all 2s;
+}
+
+/* 끝나는 디자인 */
+.box2:hover{
+    height: 20rem;
+}

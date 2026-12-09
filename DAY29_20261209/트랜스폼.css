@@ -1,0 +1,108 @@
+/* 트랜스폼.css */
+
+/* 시작하는 디자인 */
+.box{
+    width: 16rem;
+    height: 16rem;
+    background-color: royalblue;
+
+    transition: all 2s;
+}
+
+.box:hover{
+    /* 가로로 이동 */
+    /* transform: translateX(300px); */
+    /* 세로로 이동 */
+    transform: translateY(300px);
+
+}
+
+/* 시작하는 디자인 */
+.container{
+
+    width:1200px;
+    padding: 2rem;
+    margin: 2rem auto;
+
+    background-color: #ccc;
+    border-radius: 1rem;
+
+
+}
+
+.box2{
+    width: 5rem;
+    height: 2rem;
+    margin-bottom: 1rem;
+    padding: 1rem 2rem;
+
+    /* 글씨 가운데 정렬 */
+    text-align: center;
+    background-color: black;
+    color:white;
+
+    border-radius: 5px;
+
+    transition: all 2s;
+}
+/* 컨테이너 박스 위에 마우스가 올라가면 그
+ 안에 있는 box2클래스만 오른쪽으로 움직여라! */
+.container:hover .box2{
+    transform: translateX(500px);
+}
+
+/* 속도만 설정 클래스 추가하기 */
+
+.linear{
+    /* 속도만 설정 */
+    transition-timing-function: linear;
+}
+.ease{
+    /* 속도만 설정 */
+    transition-timing-function: ease;
+
+}
+.ease-in{
+    /* 속도만 설정 */
+    transition-timing-function: ease-in;
+
+}
+.ease-out{
+    /* 속도만 설정 */
+    transition-timing-function: ease-out;
+
+}
+/*  공통되는 디자인 주고 싶을 경우
+클래스명,클래스명 */
+.kakao-new-msg,.kakao-preview{
+    display: flex;
+    justify-content: space-between;
+
+    padding: 1rem;
+    width: 300px;
+
+    border: 2px solid red;
+}
+
+.track{
+    display: inline-block;
+
+    width: 3.2rem;
+    height: 2.2rem;
+
+    padding: 0.2rem;
+    background-color: #ccc;
+
+    border-radius: 2rem;
+}
+/* span 단점
+ 내용만큼만 너비랑 높이를 차지한다.
+ 너비 ,높이 설정이 안된다.(inline)
+*/
+
+/* 동그라미 (알림 스위치) */
+.knob{
+    width: 1rem;
+    height: 1rem;
+    background-color: white;
+}
