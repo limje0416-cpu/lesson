@@ -1,0 +1,43 @@
+<!-- 자바스크립트선택자2.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>자바스크립트 선택자 -클래스</h1>
+
+    <h2>버튼을 클릭하면 div찾아서 콘솔 출력 </h2>
+    <button onclick="
+        // 1. 문서 읽기
+       let 찾은태그 = document.
+        // 2. 찾아
+            querySelector('.box1');
+        // 3. 출력
+        console.log(찾은태그);
+
+
+        // 두번째 div 찾기
+        // 1. 문서 읽기
+       let 찾은태그2 = document.
+        // 2. 찾아
+            querySelector('.box2');
+        // 3. 출력
+        console.log(찾은태그2);
+
+    ">div찾기</button>
+//div 찾기 버튼을 클릭하면 두번째 div 찾아서 출력하기
+    <ol>
+        <li>누구를? (누르는) - div 찾기 버튼</li>
+        <li>언제? 누르면 </li>
+        <li>누구를? (바뀌는) - 두번째div</li>
+        <li>무엇을? - 찾아서 출력하기</li>
+    </ol>
+
+    <div class="box1">첫번째 박스</div>
+    <div class="box2">두번째 박스</div>
+
+</body>
+</html>

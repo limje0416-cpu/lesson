@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카페 아메리카노</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f1f1f1;
+            font-family: Arial, "Malgun Gothic", sans-serif;
+            display: flex;
+            justify-content: center;
+            color: #111;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 470px;
+            min-height: 100vh;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            padding-bottom: 175px;
+        }
+
+        /* 상단 메뉴 */
+        .top {
+            height: 80px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 30px;
+        }
+
+        .top span {
+            cursor: pointer;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: #217653;
+            color: white;
+            font-size: 12px;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 상품 정보 */
+        .product {
+            text-align: center;
+            padding: 15px 25px 30px;
+        }
+
+        .product-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: #f4ded6;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 85px;
+            transition: background 0.3s;
+        }
+
+        .product h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .english {
+            color: #999;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* 옵션 영역 */
+        .options {
+            border-top: 10px solid #f5f5f5;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        /* 온도 선택 */
+        .temperature {
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            overflow: hidden;
+            height: 54px;
+            margin-bottom: 28px;
+        }
+
+        .temperature button {
+            width: 50%;
+            border: none;
+            background: white;
+            color: #999;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .temperature button.active {
+            background: #df5034;
+            color: white;
+        }
+
+        .temperature button.iced.active {
+            background: #4b7fe3;
+            color: white;
+        }
+
+        /* 사이즈 선택 */
+        .sizes {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .size {
+            flex: 1;
+            height: 86px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 17px;
+            color: #777;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .size strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .size small {
+            font-size: 14px;
+        }
+
+        .size.active {
+            border: 2px solid #267455;
+            color: #267455;
+            font-weight: bold;
+        }
+
+        /* 샷 추가 */
+        .shot-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shot-info p {
+            color: #999;
+            font-size: 15px;
+            margin-top: 18px;
+        }
+
+        .shot-control {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .shot-control button {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            background: white;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        .shot-control span {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* 하단 가격 영역 */
+        .bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #eee;
+            padding: 25px;
+        }
+
+        .price-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            font-size: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .buttons button {
+            flex: 1;
+            height: 73px;
+            border-radius: 45px;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn {
+            background: white;
+            border: 2px solid #267455;
+            color: #267455;
+        }
+
+        .add-btn {
+            background: #217653;
+            border: none;
+            color: white;
+        }
+
+        @media (max-width: 400px) {
+            .product h1 {
+                font-size: 23px;
+            }
+
+            .options {
+                padding: 20px;
+            }
+
+            .bottom {
+                padding: 20px;
+            }
+
+            .size {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 상단 -->
+    <header class="top">
+
+        <span>←</span>
+
+        <div class="top-right">
+
+            <span id="heart" onclick="toggleHeart()">♡</span>
+
+            <span class="cart-icon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </span>
+
+        </div>
+    </header>
+
+
+    <!-- 상품 정보 -->
+    <section class="product">
+
+        <div class="product-image" id="productImage">
+            ☕
+        </div>
+
+        <h1 id="productName">카페 아메리카노</h1>
+
+        <p class="english" id="englishName">
+            Caffe Americano
+        </p>
+
+        <p class="description">
+            진한 에스프레소에 시원한 물을 더해<br>
+            깔끔하고 강렬한 커피
+        </p>
+
+    </section>
+
+
+    <!-- 옵션 -->
+    <section class="options">
+
+        <!-- 온도 -->
+        <h2 class="section-title">온도</h2>
+
+        <div class="temperature">
+
+            <button
+                class="active"
+                onclick="selectTemp('HOT')">
+                HOT
+            </button>
+
+            <button
+                class="iced"
+                onclick="selectTemp('ICED')">
+                ICED
+            </button>
+
+        </div>
+
+
+        <!-- 사이즈 -->
+        <h2 class="section-title">사이즈</h2>
+
+        <div class="sizes">
+
+            <button class="size"
+                onclick="selectSize(this, 4500)">
+                <strong>Tall</strong>
+                <small>355ml</small>
+            </button>
+
+            <button class="size active"
+                onclick="selectSize(this, 5000)">
+                <strong>Grande</strong>
+                <small>473ml</small>
+            </button>
+
+            <button class="size"
+                onclick="selectSize(this, 5500)">
+                <strong>Venti</strong>
+                <small>591ml</small>
+            </button>
+
+        </div>
+
+
+        <!-- 샷 추가 -->
+        <div class="shot-area">
+
+            <div class="shot-info">
+
+                <h2 class="section-title">샷 추가</h2>
+
+                <p>1샷 +500원 (최대 5샷)</p>
+
+            </div>
+
+            <div class="shot-control">
+
+                <button onclick="changeShot(-1)">−</button>
+
+                <span id="shotCount">0</span>
+
+                <button onclick="changeShot(1)">＋</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 하단 가격 및 버튼 -->
+    <footer class="bottom">
+
+        <div class="price-area">
+
+            <span>이 음료 가격</span>
+
+            <span class="price" id="price">
+                5,000원
+            </span>
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="close-btn"
+                onclick="alert('상품 선택을 추가합니다.')">
+                담기
+            </button>
+
+            <button class="add-btn" onclick="addCart()">
+                장바구니 (<span id="bottomCart">0</span>)
+            </button>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+
+// 기본 가격 및 옵션
+let basePrice = 5000;
+let shot = 0;
+let cart = 1;
+
+
+// HOT / ICED 선택
+function selectTemp(temp) {
+
+    const buttons = document.querySelectorAll(
+        '.temperature button'
+    );
+
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    const productImage = document.querySelector('#productImage');
+    const productName = document.querySelector('#productName');
+    const englishName = document.querySelector('#englishName');
+
+    if (temp === 'HOT') {
+
+        buttons[0].classList.add('active');
+
+        productImage.textContent = '☕';
+        productImage.style.background = '#f4ded6';
+
+        productName.textContent = '카페 아메리카노';
+        englishName.textContent = 'Caffe Americano';
+
+    } else {
+
+        buttons[1].classList.add('active');
+
+        productImage.textContent = '🥤';
+        productImage.style.background = '#d8eafa';
+
+        productName.textContent = '아이스 카페 아메리카노';
+        englishName.textContent = 'Iced Caffe Americano';
+
+    }
+
+}
+
+
+// 사이즈 선택
+function selectSize(button, price) {
+
+    document.querySelectorAll('.size')
+        .forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+    button.classList.add('active');
+
+    basePrice = price;
+
+    updatePrice();
+
+}
+
+
+// 샷 추가 및 감소
+function changeShot(value) {
+
+    shot += value;
+
+    if (shot < 0) shot = 0;
+
+    if (shot > 5) shot = 5;
+
+    document.querySelector('#shotCount').textContent = shot;
+
+    updatePrice();
+
+}
+
+
+// 가격 계산
+function updatePrice() {
+
+    const total = basePrice + (shot * 500);
+
+    document.querySelector('#price').textContent =
+        total.toLocaleString('ko-KR') + '원';
+
+}
+
+
+// 장바구니
+function addCart() {
+
+    cart++;
+
+    document.querySelector('#cartCount').textContent = cart;
+
+    document.querySelector('#bottomCart').textContent = cart;
+
+    alert('장바구니에 담았습니다!');
+
+}
+
+
+// 찜하기
+function toggleHeart() {
+
+    const heart = document.querySelector('#heart');
+
+    heart.textContent =
+        heart.textContent === '♡' ? '♥' : '♡';
+
+    heart.style.color =
+        heart.textContent === '♥' ? '#e74c3c' : '#999';
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!-- 자바스크립트선택자.html -->
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 처음 한번 실행해서 공간들을 유지한다.
+        // 언제까지 새로고침 전까지만!
+        let 구독자수 = 0;
+
+    </script>
+
+    <h2>구독자 버튼 예제</h2>
+    <p>구독자 버튼을 클릭하면 콘솔에 값을 출력하기</p>
+    <ul>
+        <li>누구를? = 구독자 버튼</li>
+        <li>언제? = 클릭하면</li>
+        <li>무엇을? = 구독자수가 1씩 증가한다 저장해라 출력해라</li>
+    </ul>
+    <button onclick="
+        //1. 처리
+        구독자수 = 구독자수 +1;
+
+        //2. 개발자 확인용(콘솔)
+        console.log('현재 구독자 수:',구독자수);
+
+        //3. 고객화면 보이기
+        //  버튼이 다른 태그를 가져오게 해서 내용을 변경!
+        // 자바스크립트 안에 다른 태그를 선택해서 가져올 수있다.
+        // documenet : 현재 html 파일!(자바스크립트선택자.html)
+        console.log(document);
+
+        // 현재 html 파일에서 아이디가 span-구독자수출력하는 태그를
+        // 찾아라!
+        // let 찾은태그 = document.querySelector('#span-구독자수출력');
+
+        let 찾은태그 = document.              //현재 파일 읽어!
+                        querySelector('#p-게시글');  // 찾아!
+        // 결과 출력
+        console.log(찾은태그);
+
+        // 그 안에 내용을 변경 / 내용바꿔
+        찾은태그.textContent = '게시글 한건 추가됨!';
+    ">🙍</button>
+    <span>구독자 수:</span><span id="span-구독자수출력">0</span>
+
+    <p id="p-게시글">게시글</p>
+
+    <hr>
+    <br><br><br><br>
+
+    <script>
+        let 사람 = 1;
+    </script>
+    <button onclick="
+    사람 = 사람 +1;
+    console.log('현재 사람 수:',사람);
+    console.log(document);
+    let 찾을태그 = document.querySelector('#추가출력');
+    console.log(찾을태그);
+    찾을태그.textContent = 사람+'사람추가됨';
+    ">🥲</button>
+
+    <h4 id="추가출력">1</h4>
+
+    <hr>
+    <br><br><br><br>
+    <h1>개발자는 결과를 확인,고객의 화면은 안 바뀜</h1>
+    <h2>변수를 만들었는데 계속 초기화! 누적 안된다</h2>
+
+    <h3>해결책!</h3>
+    <p>변수 - script태그 해결</p>
+
+    <h3>script태그?</h3>
+    <p>자바스크립트(js) 코드들을 모아놓는 태그</p>
+    <p>html 파일이 실행할때 딱 한번 실행하고 유지한다(새로고침 전)</p>
+    <p>새로고침시 데이터베이스 , 브라우저 안에 있는 스토리지</p>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!-- 실습.html -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .store-card{
+            width: 250px;
+            height: 120px;
+            background-color: #2ac1bc;
+        }
+    </style>
+ </head>
+ <body>
+    <p>쿠팡 장바구니</p>
+    <button onclick="alert('장바구니에 담았어요!')">장바구니담기</button>
+
+    <hr>
+    <br><br><br><br>
+    <p>배민 가게 카드 누르기</p>
+    <div class="store-card" onclick="alert('BBQ 치킨 가게로 이동합니다.')"></div>
+    
+    <hr>
+    <br><br><br><br>
+    <p>토스 비밀번호 찾기</p>
+    <p onclick="alert('고객센터 1599-4905로 문의 주세요')">비밀번호를 잊으셨나요?</p>
+    
+    <hr>
+    <br><br><br><br>
+    <p>당근 로고 누르기</p>
+    <h1 onclick="alert('홈으로 이동합니다')">당근</h1>
+    <button onclick="alert('새 채팅이 없어요')">채팅</button>
+
+    <hr>
+    <br><br><br><br>
+    <p>유튜브 구독</p>
+    <script>
+        //1.상자만들기
+        let 구독자수 = 0;
+    </script>
+
+    <button onclick="구독자수 = 구독자수+1;
+    console.log('구독자수:',구독자수);
+    ">구독</button>
+ </body>
+ 
+    <hr>
+    <br><br><br><br>
+    <p>스타벅스 스탬프</p>
+    <script>
+        let 스탬프 = 0;
+    </script>
+    <button onclick="
+    스탬프 = 스탬프 +1;
+    console.log('스탬프:', 스탬프 + '개');
+    ">스탬프 찍기</button>
+
+    <hr>
+    <br><br><br><br>
+    <script>
+        let 남은좌석=30;
+    </script>
+    <button onclick="
+    남은좌석 = 남은좌석 - 1;
+    console.log('남은좌석:',남은좌석);
+    ">예매하기</button>
+
+    <hr>
+    <br><br><br><br>
+    <script>
+        let 수량 =1;
+    </script>
+    <button onclick="
+    수량 = 수량 -1;
+    console.log('수량',수량);
+    ">-</button>
+    
+    <button onclick="
+    수량 = 수량 +1;
+    console.log('수량',수량);
+    ">+</button>
+ </html>

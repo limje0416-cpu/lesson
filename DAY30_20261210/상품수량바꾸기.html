@@ -1,0 +1,181 @@
+<!-- 상품수량바꾸기.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상품 수량 바꾸기</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 1rem;
+            background-color: #f5f5f5;
+            font-family: sans-serif;
+        }
+
+        /* 상품 카드 전체 */
+        .wrap {
+            max-width: 24rem;
+            margin: 0 auto;
+            padding: 1.2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 상품 사진과 이름을 한 줄에 배치 */
+        .product-card {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .product-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        }
+
+        .name {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .price {
+            margin: 0.3rem 0 0;
+            color: #ae0000;
+            font-weight: bold;
+        }
+
+        /* 수량 조절 영역 */
+        .수량버튼 {
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            margin-top: 1rem;
+            border: 1px solid #dddddd;
+            border-radius: 0.4rem;
+            overflow: hidden;
+        }
+
+        .수량버튼 button {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: none;
+            background-color: #f7f7f7;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .수량버튼 button:active {
+            background-color: #e0e0e0;
+        }
+
+        #span-수량출력 {
+            width: 3rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* 총 상품 금액 */
+        .총금액 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #dddddd;
+        }
+
+        .총금액 h2 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        #span-총합계출력 {
+            color: #346aff;
+        }
+
+        /* 구매 버튼 */
+        .buy {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 0.4rem;
+            background-color: #346aff;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 페이지를 열면 수량은 1개부터 시작한다.
+        let 수량 = 1;
+
+        // 상품 한 개의 가격은 12,900원이다.
+        convst 가격 = 12900;
+    </script>
+
+    <main class="wrap">
+        <!-- 상품 사진과 가격 -->
+        <div class="product-card">
+            <img
+                src="https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/ab46/13f5dd5031f1e316e42788d322c21ae5947b9f9b3c2ec4c37e7e02c6331c.png"
+                alt="무선 이어폰"
+            >
+            <div>
+                <h3 class="name">무선 이어폰</h3>
+                <p class="price">12,900원</p>
+            </div>
+        </div>
+
+        <!-- 수량 조절 -->
+        <div class="수량버튼">
+            <button type="button" aria-label="수량 줄이기" onclick="
+                // 1. 수량이 0보다 클 때만 1을 뺀다.
+                if (수량 > 0) {
+                    수량 = 수량 - 1;
+                }
+
+                // 2. 수량과 총금액을 표시할 태그를 찾는다.
+                let 찾은스판태그 = document.querySelector('#span-수량출력');
+                let 찾은합계태그 = document.querySelector('#span-총합계출력');
+
+                // 3. 바뀐 수량과 총금액을 화면에 표시한다.
+                찾은스판태그.textContent = 수량;
+                찾은합계태그.textContent = (수량 * 가격).toLocaleString('ko-KR');
+            ">−</button>
+
+            <span id="span-수량출력">1</span>
+
+            <button type="button" aria-label="수량 늘리기" onclick="
+                // 1. 수량에 1을 더한다.
+                수량 = 수량 + 1;
+
+                // 2. 수량과 총금액을 표시할 태그를 찾는다.
+                let 찾은스판태그 = document.querySelector('#span-수량출력');
+                let 찾은합계태그 = document.querySelector('#span-총합계출력');
+
+                // 3. 바뀐 수량과 총금액을 화면에 표시한다.
+                찾은스판태그.textContent = 수량;
+                찾은합계태그.textContent = (수량 * 가격).toLocaleString('ko-KR');
+            ">+</button>
+        </div>
+
+        <!-- 숫자만 바꿀 수 있도록 원은 span 바깥에 둔다. -->
+        <div class="총금액">
+            <span>총 상품 금액</span>
+            <h2><span id="span-총합계출력">12,900</span>원</h2>
+        </div>
+
+        <button type="button" class="buy">구매하기</button>
+    </main>
+</body>
+</html>

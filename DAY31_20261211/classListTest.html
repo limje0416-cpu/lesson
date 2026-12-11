@@ -1,0 +1,73 @@
+<!-- classListTest.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* 시작하는 디자인 */
+        .like{
+            font-size: 3rem;
+        }
+
+        /* 끝나는 디자인 */
+        .on {
+            color: red;
+            /* background-color: red; */
+        }
+    </style>
+</head>
+<body>
+    <h1>ClassList란?</h1>
+    <p>CSS디자인을 붙였다가 뗄 수있는 기능</p>
+    <p>클래스 이름표 목록</p>
+
+    <h2>하트버튼을 누르면 안에 있는 하트가 빨갛게 변한다</h2>
+    <ul>
+        <li>누구를?</li>
+        <li>언제?</li>
+        <li>누구를(바뀌는)?</li>
+        <li>무엇을?</li>
+    </ul>
+
+    <button class="like" onclick="
+        // 1.하트 span 찾기
+        let 찾은태그 = document
+                        .querySelector('#heart');
+
+        // 2. 바꾸기
+        찾은태그.classList.add('on');
+
+    "><span id="heart">♡</span></button>
+
+    <button onclick="
+        //1. 하트 태그를 찾는다
+        let 찾은태그2 = document.
+                    querySelector('#heart');
+        //2. 바꾸기
+        찾은태그2.classList.remove('on');
+
+    ">하트떼기</button>
+
+    <h3>add,remove 합친 toggle</h3>
+    
+    <button onclick="
+        //1. 하트 태그를 찾는다
+        let 찾은태그3 = document.
+                    querySelector('#heart');
+        //2. 바꾸기
+        찾은태그3.classList.toggle('on');
+
+    ">하트 토글</button>
+
+    <ul>
+        <li>document - 현재 내파일</li>
+        <li>querySelector - 찾는도구</li>
+        <li>classList add - 추가</li>
+        <li>classList remove - 삭제</li>
+        <li>classList toggle(추가 삭제 동시에)</li>
+    </ul>
+</body>
+</html>
